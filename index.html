@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasteview Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">🟢 Pasteview</div>
+            <button class="new-paste-btn" onclick="resetPage()">+ New Paste</button>
+            <div class="history-section">
+                <h3>Recent Pastes</h3>
+                <ul id="historyList">
+                    </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="editor-header">
+                <input type="text" id="pasteTitle" placeholder="Untitled Paste">
+            </div>
+            
+            <div class="workspace">
+                <div class="editor-container">
+                    <div class="line-numbers"><span>1</span></div>
+                    <textarea id="pasteInput" placeholder="Yazmaya başlayın..."></textarea>
+                </div>
+
+                <aside class="settings-panel">
+                    <div class="setting-group">
+                        <label>Expiration (Süre)</label>
+                        <select id="expiration">
+                            <option value="never">Never (Asla)</option>
+                            <option value="10m">10 Minutes</option>
+                            <option value="1h">1 Hour</option>
+                            <option value="1d">1 Day</option>
+                        </select>
+                    </div>
+
+                    <button class="paste-btn" id="actionBtn" onclick="createPaste()">Paste (Private)</button>
+                    <button class="copy-btn" id="copyBtn" onclick="copyLink()" style="display: none;">📋 Linki Kopyala</button>
+                </aside>
+            </div>
+
+            <div id="outputArea" class="output-box" style="display: none;">
+                <label>Oluşturulan Gizli Linkiniz:</label>
+                <input type="text" id="shareUrl" readonly>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
